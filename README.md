@@ -45,3 +45,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Catalog, cart actor, inventory reservation, order saga, reactive view. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with synthetic catalog and integer prices; reserve inventory atomically, checkout through mock payment, publish versioned stock and cart state; expire reservations.
+
+### Executable acceptance workload
+Two shoppers contend for last item; cancel and retry order, verify stock and mock ledger; reconnect live view.
+
+### Formal obligations
+No oversell, idempotent order, coherent inventory and view revisions. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Checkout p99, update lag, concurrent carts and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
